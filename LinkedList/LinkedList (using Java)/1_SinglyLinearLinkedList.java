@@ -1,407 +1,377 @@
-#include<iostream>
-using namespace std;
-
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 //
-//      Structure Name  :   Snode
+//      Class Name      :   node
 //      Description     :   Represents a single node of a Singly Linear Linked List containing
-//                          generic data and a pointer to the next node.
-//      Date            :   14/12/2026
+//                          generic data and a reference to the next node.
+//      Date            :   19/12/2026
 //      Author          :   Kalpesh Balappa Bondre
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-template <class T>
-struct Snode
+class node<T>
 {
-    T data;
-    struct Snode<T> *next; 
-};
+    public T data;
+    public node<T> next;
+
+    public node(T iNo)
+    {
+        data = iNo;
+        next = null;
+    }
+}
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 //
-//      Class Name      :   SinglyLLL
+//      Class Name      :   SinglyLL
 //      Description     :   Generic implementation of a Singly Linear Linked List supporting
 //                          insertion, deletion, traversal, and node counting operations.
-//      Date            :   14/12/2026
+//      Date            :   19/12/2026
 //      Author          :   Kalpesh Balappa Bondre
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-template <class T>
-class SinglyLLL
+class SinglyLL<T>
 {
-    private:
-        struct Snode<T> * first;
-        int iCount;
-    
-    public:
-        SinglyLLL();
-        void InsertFirst(T no);
-        void InsertLast(T no);
-        void DeleteFirst();
-        void DeleteLast();
-        void Display();
-        int Count();
-        void InsertAtPos(T no, int pos);
-        void DeleteAtPos(int pos);
-};
+    public node<T> first;
+    public int iCount;
 
-///////////////////////////////////////////////////////////////////////////////////////////////////
-//
-//      Function Name   :   SinglyLLL
-//      Input           :   None
-//      Output          :   None
-//      Description     :   Constructor that initializes first to NULL and iCount to 0.
-//      Date            :   14/12/2026
-//      Author          :   Kalpesh Balappa Bondre
-//
-///////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+    //
+    //      Function Name   :   SinglyLL
+    //      Input           :   None
+    //      Output          :   None
+    //      Description     :   Constructor that initializes first to null and iCount to 0.
+    //      Date            :   19/12/2026
+    //      Author          :   Kalpesh Balappa Bondre
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////////////
 
-template <class T>
-SinglyLLL<T>::SinglyLLL()
-{
-    cout<<"Inside constructor of SinglyLLL\n";
-
-    this->first = NULL;
-    this->iCount = 0;
-}
-
-///////////////////////////////////////////////////////////////////////////////////////////////////
-//
-//      Function Name   :   InsertFirst
-//      Input           :   T (Data)
-//      Output          :   void
-//      Description     :   Inserts a new node at the beginning of the singly linear linked list.
-//      Date            :   14/12/2026
-//      Author          :   Kalpesh Balappa Bondre
-//
-///////////////////////////////////////////////////////////////////////////////////////////////////
-
-template <class T>
-void SinglyLLL<T>::InsertFirst(T no)
-{
-    struct Snode<T> * newn = NULL;
-    
-    newn = new struct Snode<T>;
-
-    newn->data = no;
-    newn->next = NULL;
-
-    newn->next = this->first;
-    this->first = newn;
-
-    this->iCount++;
-}
-
-///////////////////////////////////////////////////////////////////////////////////////////////////
-//
-//      Function Name   :   InsertLast
-//      Input           :   T (Data)
-//      Output          :   void
-//      Description     :   Inserts a new node at the end of the singly linear linked list.
-//      Date            :   14/12/2026
-//      Author          :   Kalpesh Balappa Bondre
-//
-///////////////////////////////////////////////////////////////////////////////////////////////////
-
-template <class T>
-void SinglyLLL<T>::InsertLast(T no)
-{
-    struct Snode<T> * newn = NULL;
-    struct Snode<T> * temp = NULL;
-
-    newn = new struct Snode<T>;
-
-    newn->data = no;
-    newn->next = NULL;
-
-    if(this->first == NULL)
+    public SinglyLL()
     {
-        this->first = newn;
+        System.out.println("Linked List Object created ");
+        first = null;
+        iCount = 0;
     }
-    else
-    {
-        temp = this->first;
 
-        while(temp->next != NULL)
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+    //
+    //      Function Name   :   InsertFirst
+    //      Input           :   T (Data)
+    //      Output          :   void
+    //      Description     :   Inserts a new node at the beginning of the singly linear linked list.
+    //      Date            :   19/12/2026
+    //      Author          :   Kalpesh Balappa Bondre
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+
+    public void InsertFirst(T iNo)
+    {
+        node<T> newn = null;
+
+        newn = new node<T>(iNo);
+
+        if(first == null)
         {
-            temp = temp->next;
+            first = newn;
+        }
+        else
+        {
+            newn.next = first;
+            first = newn;
         }
 
-        temp->next = newn;
+        iCount++;
     }
 
-    this->iCount++;
-}
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+    //
+    //      Function Name   :   InsertLast
+    //      Input           :   T (Data)
+    //      Output          :   void
+    //      Description     :   Inserts a new node at the end of the singly linear linked list.
+    //      Date            :   19/12/2026
+    //      Author          :   Kalpesh Balappa Bondre
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////////////
 
-///////////////////////////////////////////////////////////////////////////////////////////////////
-//
-//      Function Name   :   DeleteFirst
-//      Input           :   None
-//      Output          :   void
-//      Description     :   Deletes the first node of the singly linear linked list.
-//      Date            :   14/12/2026
-//      Author          :   Kalpesh Balappa Bondre
-//
-///////////////////////////////////////////////////////////////////////////////////////////////////
-
-template <class T>
-void SinglyLLL<T>::DeleteFirst()
-{
-    struct Snode<T> * temp = NULL;
-
-    if(this->first == NULL)
+    public void InsertLast(T iNo)
     {
-        return;
-    }
-    else if(this->first->next == NULL)
-    {
-        delete this->first;
+        node<T> newn = null;
+        node<T> temp = null;
 
-        this->first = NULL;
-    }
-    else
-    {
-        temp = this->first;
-        this->first = this->first->next;
+        newn = new node<T>(iNo);
 
-        delete temp;
-    }
-
-    this->iCount--;
-}
-
-///////////////////////////////////////////////////////////////////////////////////////////////////
-//
-//      Function Name   :   DeleteLast
-//      Input           :   None
-//      Output          :   void
-//      Description     :   Deletes the last node of the singly linear linked list.
-//      Date            :   14/12/2026
-//      Author          :   Kalpesh Balappa Bondre
-//
-///////////////////////////////////////////////////////////////////////////////////////////////////
-
-template <class T>
-void SinglyLLL<T>::DeleteLast()
-{
-    struct Snode<T> * temp = NULL;
-
-    if(this->first == NULL)
-    {
-        return;
-    }
-    else if(this->first->next == NULL)
-    {
-        delete this->first;
-
-        this->first = NULL;
-    }
-    else
-    {
-        temp = this->first;
-
-        while(temp->next->next != NULL)
+        if(first == null)
         {
-            temp = temp->next;
+            first = newn;
+        }
+        else
+        {
+            temp = first;
+
+            while(temp.next != null)
+            {
+                temp = temp.next;
+            }
+
+            temp.next = newn;
         }
 
-        delete temp->next;
-        temp->next = NULL;
+        iCount++;
     }
 
-    this->iCount--;
-}
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+    //
+    //      Function Name   :   InsertAtPos
+    //      Input           :   T (Data), int (Position)
+    //      Output          :   void
+    //      Description     :   Inserts a new node at the specified position.
+    //      Date            :   19/12/2026
+    //      Author          :   Kalpesh Balappa Bondre
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////////////
 
-///////////////////////////////////////////////////////////////////////////////////////////////////
-//
-//      Function Name   :   Display
-//      Input           :   None
-//      Output          :   void
-//      Description     :   Displays all elements in the singly linear linked list.
-//      Date            :   14/12/2026
-//      Author          :   Kalpesh Balappa Bondre
-//
-///////////////////////////////////////////////////////////////////////////////////////////////////
-
-template <class T>
-void SinglyLLL<T>::Display()
-{
-    if(this->first == NULL)
+    public void InsertAtPos(T iNo, int iPos)
     {
-        return;
-    }
+        int i = 0;
+        node<T> newn = null;
+        node<T> temp = null;
 
-    struct Snode<T> * temp = this->first;
-
-    while(temp != NULL)
-    {
-        cout<<"| "<< temp->data << " | -> ";
-        temp = temp->next;
-    }
-
-    cout<<"NULL\n";
-}
-
-///////////////////////////////////////////////////////////////////////////////////////////////////
-//
-//      Function Name   :   Count
-//      Input           :   None
-//      Output          :   int
-//      Description     :   Counts the total number of nodes in the singly linear linked list.
-//      Date            :   14/12/2026
-//      Author          :   Kalpesh Balappa Bondre
-//
-///////////////////////////////////////////////////////////////////////////////////////////////////
-
-template <class T>
-int SinglyLLL<T>::Count()
-{
-    return iCount;
-}
-
-///////////////////////////////////////////////////////////////////////////////////////////////////
-//
-//      Function Name   :   InsertAtPos
-//      Input           :   T (Data), int (Position)
-//      Output          :   void
-//      Description     :   Inserts a new node at the specified position.
-//      Date            :   14/12/2026
-//      Author          :   Kalpesh Balappa Bondre
-//
-///////////////////////////////////////////////////////////////////////////////////////////////////
-
-template <class T>
-void SinglyLLL<T>::InsertAtPos(T no, int pos)
-{
-    struct Snode<T> * newn = NULL;
-    struct Snode<T> * temp = NULL;
-
-    int i = 0;
-
-    if(pos < 1 || pos > this->iCount + 1)
-    {
-        cout<< "Invalid position.\n";
-        return;
-    }
-
-    if(pos == 1)
-    {
-        this->InsertFirst(no);
-    }
-    else if(pos == this->iCount+1)
-    {
-        this->InsertLast(no);
-    }
-    else
-    {
-        newn = new struct Snode<T>;
-
-        newn->data = no;
-        newn->next = NULL;
-
-        temp = this->first;
-
-        for(i = 1; i < pos - 1; i++)
+        if((iPos < 1) || (iPos > iCount + 1))
         {
-            temp = temp->next;
+            System.out.println("Invalid Position");
+            return;
         }
-
-        newn->next = temp->next;
-        temp->next = newn;
-
-        this->iCount++;
-    }
-}
-
-///////////////////////////////////////////////////////////////////////////////////////////////////
-//
-//      Function Name   :   DeleteAtPos
-//      Input           :   int (Position)
-//      Output          :   void
-//      Description     :   Deletes a node from the specified position.
-//      Date            :   14/12/2026
-//      Author          :   Kalpesh Balappa Bondre
-//
-///////////////////////////////////////////////////////////////////////////////////////////////////
-
-template <class T>
-void SinglyLLL<T>::DeleteAtPos(int pos)
-{
-    int i = 0;
-
-    struct Snode<T> * temp = NULL;
-    struct Snode<T> * target = NULL;
-
-    if(this->first == NULL)
-    {
-        return;
-    }
-    
-    if(pos < 1 || pos > this->iCount)
-    {
-        cout<<"Invalid position.\n";
-        return;
-    }
-
-    if(pos == 1)
-    {
-        this->DeleteFirst();
-    }
-    else if(pos == this->iCount)
-    {
-        DeleteLast();
-    }
-    else
-    {
-        temp = this->first;
-
-        for(i = 1; i < pos-1; i++)
+        if(iPos == 1)
         {
-            temp = temp->next;
+            InsertFirst(iNo);
         }
+        else if(iPos == iCount + 1)
+        {
+            InsertLast(iNo);
+        }
+        else
+        {
+            newn = new node<T>(iNo);
 
-        target = temp->next;
-        
-        temp->next = temp->next->next;
-        delete target;
+            temp = first;
 
-        this->iCount--;
+            for(i = 1; i < iPos - 1; i++)
+            {
+                temp = temp.next;
+            }
+
+            newn.next = temp.next;
+            temp.next = newn;
+
+            iCount++;
+        }
+    }
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+    //
+    //      Function Name   :   DeleteFirst
+    //      Input           :   None
+    //      Output          :   void
+    //      Description     :   Deletes the first node of the singly linear linked list.
+    //      Date            :   19/12/2026
+    //      Author          :   Kalpesh Balappa Bondre
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+
+    public void DeleteFirst()
+    {
+        if(first == null)
+        {
+            return;
+        }
+        else if(first.next == null)
+        {
+            first = null;
+
+            System.gc();
+        }
+        else
+        {
+            first = first.next;
+
+            System.gc();
+        }
+        iCount--;
+    }
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+    //
+    //      Function Name   :   DeleteLast
+    //      Input           :   None
+    //      Output          :   void
+    //      Description     :   Deletes the last node of the singly linear linked list.
+    //      Date            :   19/12/2026
+    //      Author          :   Kalpesh Balappa Bondre
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+
+    public void DeleteLast()
+    {
+        node<T> temp = null;
+
+        if(first == null)
+        {
+            return;
+        }
+        else if(first.next == null)
+        {
+            first = null;
+
+            System.gc();
+        }
+        else
+        {
+            temp = first;
+
+            while(temp.next.next != null)
+            {
+                temp = temp.next;
+            }
+
+            temp.next = null;
+
+            System.gc();
+        }
+        iCount--;
+    }
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+    //
+    //      Function Name   :   DeleteAtPos
+    //      Input           :   int (Position)
+    //      Output          :   void
+    //      Description     :   Deletes a node from the specified position.
+    //      Date            :   19/12/2026
+    //      Author          :   Kalpesh Balappa Bondre
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+
+    public void DeleteAtPos(int iPos)
+    {
+        int i = 0;
+        node<T> temp = null;
+
+        if((iPos < 1) || (iPos > iCount))
+        {
+            System.out.println("Invalid Position");
+            return;
+        }
+        if(iPos == 1)
+        {
+            DeleteFirst();
+        }
+        else if(iPos == iCount)
+        {
+            DeleteLast();
+        }
+        else
+        {
+            temp = first;
+
+            for(i = 1; i < iPos - 1; i++)
+            {
+                temp = temp.next;
+            }
+
+            temp.next = temp.next.next;
+
+            System.gc();
+
+            iCount--;
+        }
+    }
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+    //
+    //      Function Name   :   Display
+    //      Input           :   None
+    //      Output          :   void
+    //      Description     :   Displays all elements in the singly linear linked list.
+    //      Date            :   19/12/2026
+    //      Author          :   Kalpesh Balappa Bondre
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+
+    public void Display()
+    {
+        node<T> temp = null;
+
+        temp = first;
+
+        if(first == null)
+        {
+            System.out.println("Linked List is Empty");
+            return;
+        }
+        while(temp != null)
+        {
+            System.out.print("|" + temp.data + "|->");
+            temp = temp.next;
+        }
+        System.out.println("NULL");
+    }
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+    //
+    //      Function Name   :   Count
+    //      Input           :   None
+    //      Output          :   int
+    //      Description     :   Counts the total number of nodes in the singly linear linked list.
+    //      Date            :   19/12/2026
+    //      Author          :   Kalpesh Balappa Bondre
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+
+    public int Count()
+    {
+        return iCount;
     }
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 //
-//      Main Entry Point Function
+//      Main Entry Point Class
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-int main()
+class SinglyLinearLinkedList
 {
-    SinglyLLL<int> sobj;
-    int iRet = 0;
+    public static void main(String A[])
+    {
+        SinglyLL<Integer> obj = new SinglyLL<Integer>();
+        int iRet = 0;
 
-    sobj.InsertFirst(51);
-    sobj.InsertFirst(21);
-    sobj.InsertFirst(11);
+        obj.InsertFirst(51);
+        obj.InsertFirst(21);
+        obj.InsertFirst(11);
 
-    sobj.InsertLast(101);
-    sobj.InsertLast(111);
+        obj.InsertLast(101);
+        obj.InsertLast(111);
+        obj.InsertLast(121);
 
-    sobj.Display();
-    iRet = sobj.Count();
-    cout<<"Number of nodes : "<<iRet<<"\n";
+        obj.Display();
 
-    sobj.InsertAtPos(75, 4);
-    sobj.Display();
+        iRet = obj.Count();
+        System.out.println("Number of Elements are : " + iRet);
 
-    sobj.DeleteAtPos(4);
-    sobj.Display();
+        obj.InsertAtPos(105, 5);
 
-    sobj.DeleteFirst();
-    sobj.DeleteLast();
-    sobj.Display();
-    
-    return 0;
+        obj.Display();
+
+        iRet = obj.Count();
+        System.out.println("Number of Elements are : " + iRet);
+
+        obj.DeleteAtPos(5);
+
+        obj.Display();
+
+        iRet = obj.Count();
+        System.out.println("Number of Elements are : " + iRet);
+    }
 }
