@@ -1,7 +1,8 @@
 # Linked List Implementation in C++
 
 ## Description
-This project contains implementations of different types of Linked Lists using C++ and Object-Oriented Programming (OOP).
+
+This project contains implementations of four different types of Linked Lists using C++ and Object-Oriented Programming (OOP).
 
 The programs use **Templates** to support generic data types and **Classes** to manage linked list operations.
 
@@ -9,76 +10,93 @@ The programs use **Templates** to support generic data types and **Classes** to 
 
 | Sr. No. | Program Name | Linked List Type |
 |:---:|---|---|
-| 1 | SinglyLinearLinkedList.cpp | Singly Linear Linked List |
-| 2 | DoublyLinearLinkedList.cpp | Doubly Linear Linked List |
-| 3 | SinglyCircularLinkedList.cpp | Singly Circular Linked List |
-| 4 | DoublyCircularLinkedList.cpp | Doubly Circular Linked List |
+| 1 | 1_SinglyLinearLinkedList.cpp | Singly Linear Linked List |
+| 2 | 2_DoublyLinearLinkedList.cpp | Doubly Linear Linked List |
+| 3 | 3_SinglyCircularLinkedList.cpp | Singly Circular Linked List |
+| 4 | 4_DoublyCircularLinkedList.cpp | Doubly Circular Linked List |
 
 ## Diagrams
 
+The following diagrams illustrate the memory representation and pointer connections of each Linked List.
+
 ### 1. Singly Linear Linked List (SLL)
 
-Each node contains data and a pointer to the next node. The last node points to `NULL`.
+Each node contains two parts: `data` and `next`. The last node points to `NULL`.
 
 ```text
-first
-  |
-  v
-+------+------+
-| Data | Next | ---> +------+------+
-+------+------+      | Data | Next | ---> +------+------+
-                     +------+------+      | Data | NULL |
-                                           +------+------+
+       head
+     ┌───────┐
+     │  100  │
+     └───┬───┘
+         │
+         ▼
+         100                       200                       300
+     ┌──────┬──────┐           ┌──────┬──────┐           ┌──────┬──────┐
+     │  11  │ 200  │ ────────► │  21  │ 300  │ ────────► │  51  │ NULL │
+     └──────┴──────┘           └──────┴──────┘           └──────┴──────┘
+       data   next               data   next               data   next
 ```
 
 ### 2. Doubly Linear Linked List (DLL)
 
-Each node contains data and two pointers: `prev` and `next`. The first node's `prev` and last node's `next` point to `NULL`.
+Each node contains three parts: `prev`, `data`, and `next`. The first node's previous pointer and last node's next pointer point to `NULL`.
 
 ```text
-NULL <--- [Prev | Data | Next] <--> [Prev | Data | Next] <--> [Prev | Data | Next] ---> NULL
-           ^
-           |
-         first
+             head                                                    tail
+           ┌───────┐                                               ┌───────┐
+           │  100  │                                               │  300  │
+           └───┬───┘                                               └───┬───┘
+               │                                                       │
+               ▼                                                       ▼
+       100                         200                         300
+  NULL  ┌──────┬──────┬──────┐    ┌──────┬──────┬──────┐    ┌──────┬──────┬──────┐  NULL
+   ◄─── │ NULL │  11  │ 200  │ ◄─►│ 100  │  21  │ 300  │ ◄─►│ 200  │  51  │ NULL │ ───►
+        └──────┴──────┴──────┘    └──────┴──────┴──────┘    └──────┴──────┴──────┘
+          prev   data   next        prev   data   next        prev   data   next
 ```
 
 ### 3. Singly Circular Linked List (SCLL)
 
-Each node contains data and a pointer to the next node. The last node points back to the first node.
+Each node contains `data` and `next`. The last node's next pointer stores the address of the first node instead of `NULL`.
 
 ```text
-          first
-            |
-            v
-       +------+------+
-       | Data | Next | ----+
-       +------+------+    |
-                          v
-       +------+------+
-  +--- | Data | Next |
-  |    +------+------+
-  |         |
-  |         v
-  |    +------+------+
-  +----| Data | Next |
-       +------+------+
+       head                                                tail
+     ┌───────┐                                           ┌───────┐
+     │  100  │                                           │  300  │
+     └───┬───┘                                           └───┬───┘
+         │                                                   │
+         ▼                                                   ▼
+         100                       200                       300
+     ┌──────┬──────┐           ┌──────┬──────┐           ┌──────┬──────┐
+     │  11  │ 200  │ ────────► │  21  │ 300  │ ────────► │  51  │ 100  │
+     └──────┴──────┘           └──────┴──────┘           └──────┴──────┘
+       data   next               data   next               data   next
+         ▲                                                   │
+         └───────────────────────────────────────────────────┘
 ```
 
 ### 4. Doubly Circular Linked List (DCLL)
 
-Each node contains data and two pointers: `prev` and `next`. The last node connects to the first node, and the first node connects back to the last node.
+Each node contains `prev`, `data`, and `next`. The last node connects to the first node, and the first node connects back to the last node.
 
 ```text
-       +-------------------------------+
-       |                               |
-       v                               |
-   [Prev | Data | Next] <--> [Prev | Data | Next] <--> [Prev | Data | Next]
-       ^                                                       |
-       |                                                       |
-       +-------------------------------------------------------+
+             head                                                    tail
+           ┌───────┐                                               ┌───────┐
+           │  100  │                                               │  300  │
+           └───┬───┘                                               └───┬───┘
+               │                                                       │
+               ▼                                                       ▼
+       100                         200                         300
+       ┌──────┬──────┬──────┐    ┌──────┬──────┬──────┐    ┌──────┬──────┬──────┐
+   ┌── │ 300  │  11  │ 200  │ ◄─►│ 100  │  21  │ 300  │ ◄─►│ 200  │  51  │ 100  │ ──┐
+   │   └──────┴──────┴──────┘    └──────┴──────┴──────┘    └──────┴──────┴──────┘    │
+   │     prev   data   next        prev   data   next        prev   data   next      │
+   │                                                                                 │
+   └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ## Operations
+
 - Insert First
 - Insert Last
 - Delete First
@@ -89,16 +107,18 @@ Each node contains data and two pointers: `prev` and `next`. The last node conne
 - Count Nodes
 
 ## Concepts Used
+
 - Classes and Objects
 - Constructors
 - Templates
 - Pointers
 - Dynamic Memory Allocation (`new` and `delete`)
-- Doubly and Circular Linked Lists
+- Singly and Doubly Linked Lists
+- Linear and Circular Linked Lists
 
 ## Compilation and Execution
 
-Compile using g++:
+Compile using the G++ compiler:
 
 ```cmd
 g++ 1_SinglyLinearLinkedList.cpp -o SLL
@@ -106,4 +126,5 @@ SLL.exe
 ```
 
 ## Author
+
 **Kalpesh Balappa Bondre**
