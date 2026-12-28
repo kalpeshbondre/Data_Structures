@@ -67,6 +67,7 @@ Each linked list class provides the following operations:
 - The last node points back to the first node.
 
 `First → [Data|Next] → [Data|Next] ─┐`
+
 `  ↑_______________________________|`
 
 ### 4. Doubly Circular Linked List (DCLL)
@@ -76,6 +77,7 @@ Each linked list class provides the following operations:
 - The first node's previous pointer points to the last node.
 
 `First ⇄ [Data] ⇄ [Data] ⇄ Last`
+
 `  ↑________________________↓`
 
 ## ⚙️ How to Compile and Run
