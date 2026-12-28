@@ -18,7 +18,7 @@ typedef struct node ** PPNODE;
 //      Input           :   PPNODE (Address of First), PPNODE (Address of Last), int (Data)
 //      Output          :   void
 //      Description     :   Inserts a new node at the beginning of the doubly circular linked list.
-//      Date            :   10/12/2026
+//      Date            :   12/12/2026
 //      Author          :   Kalpesh Balappa Bondre
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -59,7 +59,7 @@ void InsertFirst(PPNODE first, PPNODE last, int iNo)
 //      Input           :   PPNODE (Address of First), PPNODE (Address of Last), int (Data)
 //      Output          :   void
 //      Description     :   Inserts a new node at the end of the doubly circular linked list.
-//      Date            :   10/12/2026
+//      Date            :   12/12/2026
 //      Author          :   Kalpesh Balappa Bondre
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -100,7 +100,7 @@ void InsertLast(PPNODE first, PPNODE last, int iNo)
 //      Input           :   PPNODE (Address of First), PPNODE (Address of Last)
 //      Output          :   void
 //      Description     :   Deletes the first node of the doubly circular linked list.
-//      Date            :   10/12/2026
+//      Date            :   12/12/2026
 //      Author          :   Kalpesh Balappa Bondre
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -133,7 +133,7 @@ void DeleteFirst(PPNODE first, PPNODE last)
 //      Input           :   PPNODE (Address of First), PPNODE (Address of Last)
 //      Output          :   void
 //      Description     :   Deletes the last node of the doubly circular linked list.
-//      Date            :   10/12/2026
+//      Date            :   12/12/2026
 //      Author          :   Kalpesh Balappa Bondre
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -166,7 +166,7 @@ void DeleteLast(PPNODE first, PPNODE last)
 //      Input           :   PNODE (First Pointer), PNODE (Last Pointer)
 //      Output          :   void
 //      Description     :   Displays all elements in the doubly circular linked list.
-//      Date            :   10/12/2026
+//      Date            :   12/12/2026
 //      Author          :   Kalpesh Balappa Bondre
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -196,7 +196,7 @@ void Display(PNODE first, PNODE last)
 //      Input           :   PNODE (First Pointer), PNODE (Last Pointer)
 //      Output          :   int
 //      Description     :   Counts the total number of nodes in the doubly circular linked list.
-//      Date            :   10/12/2026
+//      Date            :   12/12/2026
 //      Author          :   Kalpesh Balappa Bondre
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -226,7 +226,7 @@ int Count(PNODE first, PNODE last)
 //      Input           :   PPNODE (Address of First), PPNODE (Address of Last), int (Data), int (Position)
 //      Output          :   void
 //      Description     :   Inserts a new node at the specified position.
-//      Date            :   10/12/2026
+//      Date            :   12/12/2026
 //      Author          :   Kalpesh Balappa Bondre
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -287,7 +287,7 @@ void InsertAtPos(PPNODE first, PPNODE last, int iNo, int iPos)
 //      Input           :   PPNODE (Address of First), PPNODE (Address of Last), int (Position)
 //      Output          :   void
 //      Description     :   Deletes a node from the specified position.
-//      Date            :   10/12/2026
+//      Date            :   12/12/2026
 //      Author          :   Kalpesh Balappa Bondre
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
