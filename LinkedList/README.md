@@ -51,12 +51,12 @@ Each node contains two parts: `data` and `next`. The last node points to `NULL`.
 Each node contains three parts: `prev`, `data`, and `next`. The first node's previous pointer and last node's next pointer point to `NULL`.
 
 ```text
-             head                                                    tail
-           ┌───────┐                                               ┌───────┐
-           │  100  │                                               │  300  │
-           └───┬───┘                                               └───┬───┘
-               │                                                       │
-               ▼                                                       ▼
+             head                                                    
+           ┌───────┐                                               
+           │  100  │                                               
+           └───┬───┘                                               
+               │                                                      
+               ▼                                                       
        100                         200                         300
   NULL  ┌──────┬──────┬──────┐    ┌──────┬──────┬──────┐    ┌──────┬──────┬──────┐  NULL
    ◄─── │ NULL │  11  │ 200  │ ◄─►│ 100  │  21  │ 300  │ ◄─►│ 200  │  51  │ NULL │ ───►
