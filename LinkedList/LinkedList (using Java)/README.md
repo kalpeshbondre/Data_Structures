@@ -44,12 +44,12 @@ Each node contains two parts: `data` and `next`. The last node's next reference 
 Each node contains three parts: `prev`, `data`, and `next`. The first node's previous reference and last node's next reference point to `null`.
 
 ```text
-             head                                                    tail
-           ┌───────┐                                               ┌───────┐
-           │  100  │                                               │  300  │
-           └───┬───┘                                               └───┬───┘
-               │                                                       │
-               ▼                                                       ▼
+             head                                                    
+           ┌───────┐                                               
+           │  100  │                                               
+           └───┬───┘                                               
+               │                                                       
+               ▼                                                       
        100                         200                         300
   null  ┌──────┬──────┬──────┐    ┌──────┬──────┬──────┐    ┌──────┬──────┬──────┐  null
    ◄─── │ null │  11  │ 200  │ ◄─►│ 100  │  21  │ 300  │ ◄─►│ 200  │  51  │ null │ ───►
