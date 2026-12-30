@@ -3,7 +3,7 @@
 //  File Name   :   Stack.c
 //  Description :   Implementation of Stack using Singly Linked List in C
 //  Author      :   Kalpesh Balappa Bondre
-//  Date        :   23/12/2026
+//  Date        :   24/12/2026
 //
 ///////////////////////////////////////////////////////////////////////////////
 
