@@ -31,4 +31,93 @@ Each node contains two parts: `data` and `next`. The `first` pointer points to t
          ▼
    100       200       300
 ┌──────┬──────┐    ┌──────┬──────┐    ┌──────┬──────┐
-│
+│  11  │ 200  │ ─► │  21  │ 300  │ ─► │  51  │ NULL │
+└──────┴──────┘    └──────┴──────┘    └──────┴──────┘
+  data   next        data   next        data   next
+```
+
+### 2. Enqueue Operation
+
+The `enqueue()` operation inserts a new element at the REAR of the Queue.
+
+Example: `enqueue(51)`
+
+```text
+       FRONT                                      REAR
+         |                                          |
+         ▼                                          ▼
+       first
+         |
+         ▼
+   ┌──────┬──────┐     ┌──────┬──────┐     ┌──────┬──────┐
+   │  11  │ 200  │ ──► │  21  │ 300  │ ──► │  51  │ NULL │
+   └──────┴──────┘     └──────┴──────┘     └──────┴──────┘
+```
+
+### 3. Dequeue Operation
+
+The `dequeue()` operation removes and returns the element from the FRONT of the Queue.
+
+Example: `dequeue()`
+
+```text
+       FRONT                         REAR
+         |                             |
+         ▼                             ▼
+       first
+         |
+         ▼
+   ┌──────┬──────┐     ┌──────┬──────┐
+   │  21  │ 300  │ ──► │  51  │ NULL │
+   └──────┴──────┘     └──────┴──────┘
+
+   Dequeued Element : 11
+```
+
+*Note: Memory addresses and data values shown in the diagrams are illustrative. The implementation maintains only the `first` pointer; it does not maintain a separate `rear` pointer.*
+
+## Operations
+
+- Enqueue
+- Dequeue
+- Display
+- Count
+
+## Concepts Used
+
+- Queue Data Structure
+- FIFO (First In, First Out)
+- Singly Linked List
+- Dynamic Memory Allocation
+- Structures and Pointers
+- Classes and Objects
+- Templates
+- References
+- Memory Management
+
+## Compilation and Execution
+
+**C (GCC Compiler)**
+
+```cmd
+gcc Queue.c -o Queue
+Queue.exe
+```
+
+**C++ (G++ Compiler)**
+
+```cmd
+g++ GenericQueue.cpp -o Queue
+Queue.exe
+```
+
+**Java (JDK)**
+
+```cmd
+javac Queue.java
+java Queue
+```
+
+## Author
+
+**Kalpesh Balappa Bondre**
