@@ -11,7 +11,7 @@ A Stack is a linear data structure that follows the **LIFO (Last In, First Out)*
 | Sr. No. | Program Name | Programming Language |
 |:---:|---|---|
 | 1 | Stack.c | C |
-| 2 | GenericStack.cpp | C++ |
+| 2 | Stack.cpp | C++ |
 | 3 | Stack.java | Java |
 
 ## Diagram
@@ -116,7 +116,7 @@ Stack.exe
 **C++ (G++ Compiler)**
 
 ```cmd
-g++ GenericStack.cpp -o Stack
+g++ Stack.cpp -o Stack
 Stack.exe
 ```
 
